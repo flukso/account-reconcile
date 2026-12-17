@@ -24,7 +24,9 @@ class AccountBankStatement(models.Model):
             "account_reconcile_oca.action_bank_statement_line_reconcile"
         )
         action["domain"] = [("statement_id", "=", self.id)]
+        # The action expects the journal as active_id (journal dashboard);
+        # here the active record is the statement, so pass its journal.
         action["context"] = safe_eval(
-            action["context"], {"active_id": self._context.get("active_id")}
+            action["context"], {"active_id": self.journal_id.id}
         )
         return action
